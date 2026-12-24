@@ -10,6 +10,8 @@ class Ctxhub < Formula
   def install
     # Pure Python with no runtime dependencies: install the modules as-is and wrap the entry points.
     libexec.install "cox", "cox_server"
+    # A minimal dist-info so `cox --version` reads the real version via importlib.metadata.
+    (libexec/"ctxhub-#{version}.dist-info/METADATA").write "Metadata-Version: 2.1\nName: ctxhub\nVersion: #{version}\n"
     python = Formula["python@3.12"].opt_bin/"python3.12"
     { "cox" => "cox.cli", "cox-server" => "cox_server.cli" }.each do |name, mod|
       (bin/name).write <<~SH
@@ -21,7 +23,7 @@ class Ctxhub < Formula
   end
 
   test do
-    assert_match "cox", shell_output("#{bin}/cox --version")
-    assert_match "no .cox directory found", shell_output("#{bin}/cox status", 3)
+    assert_match "cox #{version}", shell_output("#{bin}/cox --version")
+    assert_match "no .cox directory found", shell_output("#{bin}/cox status 2>&1", 3)
   end
 end
