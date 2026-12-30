@@ -1,8 +1,8 @@
 class Ctxhub < Formula
   desc "cox: git-like labels, verified summaries and an MCP server for AI agent work context"
   homepage "https://pypi.org/project/ctxhub/"
-  url "https://files.pythonhosted.org/packages/c7/e9/5ed18b9c1cd563fc5c65fee393af4f13233f03bc8f66d590a21dd57e458e/ctxhub-0.1.12.tar.gz"
-  sha256 "77bd92197f293b1491d67ee2e24565c73a40651b9a8bed5d635494eac2b18a9c"
+  url "https://files.pythonhosted.org/packages/e4/50/9dc45c4e0a5fc3d0ddfec9e6992912547f8dae2babc9325eff517d844312/ctxhub-0.1.13.tar.gz"
+  sha256 "ef42841937c7ef10a71f99cca5c8b189059841396df2549560914fad0a60e72b"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on "python@3.12"
